@@ -299,7 +299,7 @@ setEnergySavedPct(isNaN(saving) ? 10 : saving);
         if (res.data.indoor_temp_trend) setTempData(res.data.indoor_temp_trend);
         if (res.data.cmp_data) setCmpData(res.data.cmp_data);
 
-        const opt = await API.get("/optimize");
+        const opt = await API.post("/optimize");
        console.log("🔥 I reached optimize");
         console.log(opt.data);
         setRecommendations(opt.data);
@@ -620,7 +620,7 @@ setEnergySavedPct(isNaN(saving) ? 10 : saving);
     const res = await API.get("/results");
     setResults(res.data);
 
-    const opt = await API.get("/optimize");
+    const opt = await API.post("/optimize");
     setRecommendations(opt.data);
 
     const energyRes = await API.get("/energy-consumption");

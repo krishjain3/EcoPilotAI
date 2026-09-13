@@ -1,0 +1,48 @@
+server:
+  port: ${PORT:8000}
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: ecopilot-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:ecopilotdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:org.h2.Driver}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: ${SPRING_JPA_DATABASE_PLATFORM:org.hibernate.dialect.H2Dialect}
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+ecopilot:
+  energyplus:
+    executable-path: ${ENERGYPLUS_PATH:C:\EnergyPlusV26-1-0\energyplus.exe}
+    idf-path: ${ENERGYPLUS_IDF_PATH:../energyplus/building.idf}
+    weather-path: ${ENERGYPLUS_WEATHER_PATH:../energyplus/weather.epw}
+    output-dir: ${ENERGYPLUS_OUTPUT_DIR:../outputs}
+  ollama:
+    base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    model: ${OLLAMA_MODEL:qwen2.5:1.5b}
+    connect-timeout-ms: 5000
+    read-timeout-ms: 30000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    com.ecopilot: DEBUG

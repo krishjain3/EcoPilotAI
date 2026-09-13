@@ -1,29 +1,133 @@
-# Python
-venv/
-__pycache__/
-*.py[cod]
+# =========================================================================
+# EcoPilot AI - .gitignore
+# Java 17 + Spring Boot 3 + Maven + React + EnergyPlus + Ollama Stack
+# =========================================================================
 
-# Node
+# -------------------------------------------------------------------------
+# Java / Maven
+# -------------------------------------------------------------------------
+target/
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# -------------------------------------------------------------------------
+# IDEs & Tools (IntelliJ IDEA, Eclipse, NetBeans, VS Code)
+# -------------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.suo
+*.user
+*.userosv
+*.sln
+*.docstates
+
+# -------------------------------------------------------------------------
+# Node.js / Frontend (React / Vite)
+# -------------------------------------------------------------------------
 node_modules/
 frontend/node_modules/
-
-# Build
 dist/
 frontend/dist/
+frontend/build/
+.next/
+out/
+.nuxt/
+.vuepress/dist/
+.serverless/
+.fusebox/
+.dynamodb/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
-# Environment
+# -------------------------------------------------------------------------
+# Environment / Secrets
+# -------------------------------------------------------------------------
 .env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+!.env.example
 
-# Outputs
-outputs/
-reports/
+# -------------------------------------------------------------------------
+# Python Leftovers / Virtual Environments
+# -------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
 
-# Logs
+# -------------------------------------------------------------------------
+# Local Databases & Simulation Output Caches
+# -------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+db.h2.db
+*.mv.db
+*.trace.db
+
+# EnergyPlus Simulation Generated Runtime Outputs (outputs/ folder)
+outputs/eplusout.*
+outputs/epluspsz.csv
+outputs/eplusssz.csv
+outputs/eplusspsz.csv
+outputs/eplustbl.htm
+outputs/epluszsz.csv
+outputs/sqlite.err
+outputs/*.audit
+outputs/*.bnd
+outputs/*.dxf
+outputs/*.edd
+outputs/*.eio
+outputs/*.end
+outputs/*.err
+outputs/*.eso
+outputs/*.mdd
+outputs/*.mtd
+outputs/*.mtr
+outputs/*.rdd
+outputs/*.shd
+outputs/*.sql
+
+# -------------------------------------------------------------------------
+# Logs & System Temp Files
+# -------------------------------------------------------------------------
 *.log
-
-# VS Code
-.vscode/
-
-# OS
+logs/
+tmp/
+temp/
 .DS_Store
 Thumbs.db
+Desktop.ini

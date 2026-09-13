@@ -2352,24 +2352,24 @@
     Temperature,             !- Schedule Type Limits Name
     Through: 12/31,          !- Field 1
     For: SummerDesignDay,    !- Field 2
-    Until: 24:00,23.9,       !- Field 3
+    Until: 24:00,27.0,       !- Field 3
     For: WinterDesignDay,    !- Field 5
-    Until: 24:00,29.4,       !- Field 6
+    Until: 24:00,27.0,       !- Field 6
     For: WeekDays,           !- Field 8
     Until: 6:00,29.4,        !- Field 9
-    Until: 20:00,23.9,       !- Field 11
-    Until: 24:00,29.4,       !- Field 13
+    Until: 20:00,27.0,       !- Field 11
+    Until: 24:00,27.0,       !- Field 13
     For: WeekEnds Holiday,   !- Field 15
-    Until: 24:00,29.4,       !- Field 16
+    Until: 24:00,27.0,       !- Field 16
     For: AllOtherDays,       !- Field 18
-    Until: 24:00,29.4;       !- Field 19
+    Until: 24:00,27.0;       !- Field 19
 
   Schedule:Compact,
     PlenumClg-SetP-Sch,      !- Name
     Temperature,             !- Schedule Type Limits Name
     Through: 12/31,          !- Field 1
     For: AllDays,            !- Field 2
-    Until: 24:00,40.0;       !- Field 3
+    Until: 24:00,27.0;       !- Field 3
 
   Schedule:Compact,
     Zone Control Type Sched, !- Name
